@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SilentSpeak – Hand Gesture to Voice Conversion</title>
+
+    <!-- CSS Dependencies -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/glassmorphism.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+</head>
+
+<body>
+
+    <!-- Background Scanline effect -->
+    <div class="scanline"></div>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <span>Silent</span>Speak
+            </a>
+
+            <button class="hamburger">☰</button>
+
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#home">Home</a></li>
+                <li class="nav-item"><a href="#about">About</a></li>
+                <li class="nav-item active"><a href="#detect">Detection</a></li>
+                <li class="nav-item"><a href="#library">Library</a></li>
+                <li class="nav-item"><a href="#dashboard">Dashboard</a></li>
+                <li class="nav-item"><a href="#history">Logs</a></li>
+                <li class="nav-item" id="nav-admin-link"><a href="#admin">Admin</a></li>
+                <li class="nav-item"><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <button class="theme-btn" id="theme-toggle">☀️</button>
+                <a href="#login" class="auth-nav-btn" id="nav-login-link">Login / Register</a>
+                <button class="glass-btn" id="nav-profile-btn"
+                    style="display: none; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.85rem;"></button>
+                <button class="glass-btn glass-btn-danger" id="nav-logout-btn"
+                    style="display: none; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.85rem;"
+                    onclick="logoutUser()">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Views Container -->
+    <main class="app-container">
+
+        <!-- 1. HOME SECTION -->
+        <section id="home" class="page-section">
+            <div
+                style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; padding-top: 2rem;">
+                <div data-aos="fade-right">
+                    <span class="glass-badge badge-info" style="margin-bottom: 1.5rem;">AI Assistive Technology</span>
+                    <h1
+                        style="font-size: 4rem; line-height: 1.1; margin-bottom: 1.5rem; background: linear-gradient(135deg, #fff, var(--text-muted)); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        Bridging Silence with <br><span
+                            style="background: linear-gradient(135deg, var(--primary), var(--secondary)); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Voice
+                            AI</span>
+                    </h1>
+                    <p style="color: var(--text-muted); font-size: 1.15rem; margin-bottom: 2.5rem; max-width: 580px;">
+                        SilentSpeak is a highly responsive, cyber-intelligent solution translating hand gestures into
+                        voice synthesis in real-time. Built to empower communication.
+                    </p>
+                    <div style="display: flex; gap: 1.2rem;">
+                        <a href="#detect" class="auth-nav-btn" style="padding: 1rem 2rem; font-size: 1rem;">Launch
+                            Scanner</a>
+                        <a href="#library" class="glass-btn" style="padding: 1rem 2rem; font-size: 1rem;">Explore
+                            Gestures</a>
+                    </div>
+                </div>
+
+                <!-- 3D Scene Wrapper -->
+                <div style="position: relative; height: 500px;" data-aos="fade-left">
+                    <div id="canvas3d-container" style="width: 100%; height: 100%;"></div>
+                    <div
+                        style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); text-align: center; pointer-events: none;">
+                        <p
+                            style="font-size: 0.8rem; color: var(--text-muted); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;">
+                            Interactive 3D hand model (Move Mouse)
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT SECTION -->
+        <section id="about" class="page-section">
+            <div class="glass-panel" style="max-width: 900px; margin: 0 auto;" data-aos="fade-up">
+                <h2 style="color: var(--primary); margin-bottom: 1.5rem; font-size: 2.2rem;">About SilentSpeak</h2>
+                <p style="margin-bottom: 1.5rem;">
+                    SilentSpeak is designed to provide an easy translation mechanism for mute individuals who rely on
+                    Sign Language. By combining advanced camera-based hand landmark detectors with immediate
+                    Text-to-Speech engines, SilentSpeak translates complex postures directly in the client browser.
+                </p>
+
+                <h3 style="margin-top: 2.5rem; margin-bottom: 1.2rem;">The AI Workflow Pipeline</h3>
+                <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
+                    <div
+                        style="display: flex; align-items: center; gap: 1.5rem; background: rgba(255,255,255,0.02); padding: 1rem; border-radius: 8px; border: 1px solid var(--glass-border);">
+                        <span
+                            style="background: var(--secondary); color:#fff; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700;">1</span>
+                        <div>
+                            <strong>Webcam Input Capture</strong>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">Real-time video feed retrieved
+                                securely from the user's camera.</p>
+                        </div>
+                    </div>
+                    <div
+                        style="display: flex; align-items: center; gap: 1.5rem; background: rgba(255,255,255,0.02); padding: 1rem; border-radius: 8px; border: 1px solid var(--glass-border);">
+                        <span
+                            style="background: var(--secondary); color:#fff; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700;">2</span>
+                        <div>
+                            <strong>MediaPipe Hand Detection</strong>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">Locates 21 distinct coordinate
+                                points on the hand skeleton structure.</p>
+                        </div>
+                    </div>
+                    <div
+                        style="display: flex; align-items: center; gap: 1.5rem; background: rgba(255,255,255,0.02); padding: 1rem; border-radius: 8px; border: 1px solid var(--glass-border);">
+                        <span
+                            style="background: var(--secondary); color:#fff; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700;">3</span>
+                        <div>
+                            <strong>Heuristic Classifier Engine</strong>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">Decodes fingertip extension and
+                                angle vectors to resolve the gesture type.</p>
+                        </div>
+                    </div>
+                    <div
+                        style="display: flex; align-items: center; gap: 1.5rem; background: rgba(255,255,255,0.02); padding: 1rem; border-radius: 8px; border: 1px solid var(--glass-border);">
+                        <span
+                            style="background: var(--secondary); color:#fff; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700;">4</span>
+                        <div>
+                            <strong>Speech Synthesis Output</strong>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">Web Speech API voice reads out text
+                                predictions instantly.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. DETECTOR SECTION -->
+        <section id="detect" class="page-section active">
+            <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem;">
+                <!-- Webcam Card -->
+                <div class="glass-panel"
+                    style="position: relative; padding: 1rem; display: flex; flex-direction: column; align-items: center; min-height: 480px; justify-content: center;">
+                    <video id="webcam" width="640" height="480" autoplay playsinline muted
+                        style="position: absolute; width: 640px; height: 480px; opacity: 0; pointer-events: none; z-index: -1000;"></video>
+                    <canvas id="overlay-canvas" width="640" height="480"
+                        style="width: 100%; border-radius: 12px; border: 1px solid var(--glass-border); transform: scaleX(-1); background: #000;"></canvas>
+
+                    <!-- Camera Error Overlay -->
+                    <div id="camera-error-msg"
+                        style="display: none; position: absolute; top: 1rem; left: 1rem; right: 1rem; bottom: 4.5rem; background: rgba(7, 7, 12, 0.94); border-radius: 12px; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; text-align: center; border: 1px solid rgba(255, 0, 127, 0.5); backdrop-filter: blur(12px); z-index: 10;">
+                        <span style="font-size: 3rem; margin-bottom: 0.8rem;">📷⚠️</span>
+                        <h4 style="color: var(--accent); margin-bottom: 0.6rem; font-size: 1.2rem;">Camera Access Notice
+                        </h4>
+                        <p id="camera-error-text"
+                            style="color: var(--text-muted); font-size: 0.9rem; max-width: 480px; margin-bottom: 1.5rem; line-height: 1.5;">
+                            Could not access webcam stream.
+                        </p>
+                        <button class="glass-btn glass-btn-primary" onclick="GestureAI.start()">🔄 Retry Camera
+                            Stream</button>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                        <button class="glass-btn glass-btn-primary" onclick="GestureAI.start()">▶ Start Stream</button>
+                        <button class="glass-btn glass-btn-danger" onclick="GestureAI.stop()">⏹ Stop Stream</button>
+                    </div>
+                </div>
+
+                <!-- Live Results Panel -->
+                <div class="glass-panel" style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <h2 style="color: var(--primary); margin-bottom: 1.5rem;">Live Predictions</h2>
+
+                        <div class="glass-card" style="margin-bottom: 1.5rem; text-align: center; padding: 2rem;">
+                            <span class="glass-label">Identified Gesture</span>
+                            <div id="live-gesture-text"
+                                style="font-size: 2.2rem; font-weight: 800; color: #fff; margin: 0.5rem 0;">Ready...
+                            </div>
+                            <span class="glass-badge badge-info" id="live-confidence-text">0% Confidence</span>
+                        </div>
+
+                        <!-- Audio Pulse Waveform -->
+                        <div id="ai-waveform"
+                            style="display: none; flex-direction: column; align-items: center; gap: 10px; margin-top: 2rem;">
+                            <span
+                                style="font-size: 0.8rem; color: var(--primary); letter-spacing: 0.05em; text-transform: uppercase;">Synthesizing
+                                Audio</span>
+                            <div class="waveform-container">
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        style="font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--glass-border); padding-top: 1rem;">
+                        💡 <strong>Usage Tip:</strong> Position your hand inside the webcam frame and extend fingers
+                        clearly. Speech synthesizer triggers automatically.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. GESTURE LIBRARY SECTION -->
+        <section id="library" class="page-section">
+            <h2 style="color: var(--primary); font-size: 2.2rem; margin-bottom: 2rem;">Gesture Directory</h2>
+            <div id="library-grid" class="dashboard-grid">
+                <!-- Dynamically loaded -->
+            </div>
+        </section>
+
+        <!-- 5. USER DASHBOARD SECTION -->
+        <section id="dashboard" class="page-section">
+            <h2 style="color: var(--primary); font-size: 2.2rem; margin-bottom: 2rem;">User Analytics Dashboard</h2>
+
+            <div class="dashboard-grid">
+                <!-- Cards -->
+                <div class="glass-panel stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Platform Users</span>
+                        <span class="stat-icon">👥</span>
+                    </div>
+                    <div class="stat-value" id="dash-users">0</div>
+                </div>
+                <div class="glass-panel stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Tracked Gestures</span>
+                        <span class="stat-icon">✋</span>
+                    </div>
+                    <div class="stat-value" id="dash-gestures">0</div>
+                </div>
+                <div class="glass-panel stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Total Logged Predictions</span>
+                        <span class="stat-icon">📈</span>
+                    </div>
+                    <div class="stat-value" id="dash-predictions">0</div>
+                </div>
+                <div class="glass-panel stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Average Confidence</span>
+                        <span class="stat-icon">🎯</span>
+                    </div>
+                    <div class="stat-value" id="dash-confidence">0%</div>
+                </div>
+            </div>
+
+            <!-- SVG graph visualizer -->
+            <div class="glass-panel" style="margin-top: 2rem; padding: 2rem;">
+                <h3 style="margin-bottom: 1.5rem;">Weekly Recognition Activity</h3>
+                <div id="chart-wrapper" style="width: 100%; min-height: 240px;"></div>
+            </div>
+        </section>
+
+        <!-- 6. HISTORY LOGS SECTION -->
+        <section id="history" class="page-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2 style="color: var(--primary); font-size: 2.2rem;">Prediction History Logs</h2>
+                <button class="glass-btn glass-btn-primary" onclick="UI.exportHistoryCSV()">📥 Export as CSV</button>
+            </div>
+
+            <div class="glass-panel">
+                <div class="glass-table-container">
+                    <table class="glass-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Detected Gesture</th>
+                                <th>Confidence</th>
+                                <th>Voice Meaning</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-table-body">
+                            <!-- Dynamic -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. LOGIN/REGISTER SECTION -->
+        <section id="login" class="page-section">
+            <div style="max-width: 450px; margin: 40px auto;">
+
+                <!-- Login card -->
+                <div class="glass-panel" id="login-card">
+                    <h2 style="text-align: center; margin-bottom: 1.5rem;">Access Portal</h2>
+
+                    <form id="login-form-element">
+                        <div style="margin-bottom: 1.2rem;">
+                            <label for="login-username" class="glass-label">Username</label>
+                            <input type="text" id="login-username" class="glass-input" required
+                                placeholder="Enter username">
+                        </div>
+                        <div style="margin-bottom: 2rem;">
+                            <label for="login-password" class="glass-label">Password</label>
+                            <input type="password" id="login-password" class="glass-input" required
+                                placeholder="Enter password">
+                        </div>
+
+                        <button type="submit" class="auth-nav-btn"
+                            style="width: 100%; justify-content: center; padding: 0.8rem; font-size: 1rem;">Authenticate</button>
+                    </form>
+
+                    <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-muted);">
+                        New user? <a href="#" style="color: var(--primary); text-decoration: none;"
+                            onclick="document.getElementById('login-card').style.display='none'; document.getElementById('register-card').style.display='block'; return false;">Create
+                            an account</a>
+                    </p>
+                </div>
+
+                <!-- Register card -->
+                <div class="glass-panel" id="register-card" style="display: none;">
+                    <h2 style="text-align: center; margin-bottom: 1.5rem;">Create Account</h2>
+
+                    <form id="register-form-element">
+                        <div style="margin-bottom: 1.2rem;">
+                            <label for="reg-username" class="glass-label">Username</label>
+                            <input type="text" id="reg-username" class="glass-input" required placeholder="Username">
+                        </div>
+                        <div style="margin-bottom: 1.2rem;">
+                            <label for="reg-email" class="glass-label">Email Address</label>
+                            <input type="email" id="reg-email" class="glass-input" required
+                                placeholder="email@address.com">
+                        </div>
+                        <div style="margin-bottom: 2rem;">
+                            <label for="reg-password" class="glass-label">Secret Password</label>
+                            <input type="password" id="reg-password" class="glass-input" required
+                                placeholder="••••••••">
+                        </div>
+
+                        <button type="submit" class="auth-nav-btn"
+                            style="width: 100%; justify-content: center; padding: 0.8rem; font-size: 1rem;">Sign
+                            Up</button>
+                    </form>
+
+                    <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-muted);">
+                        Registered? <a href="#" style="color: var(--primary); text-decoration: none;"
+                            onclick="document.getElementById('login-card').style.display='block'; document.getElementById('register-card').style.display='none'; return false;">Sign
+                            in</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. CONTACT SECTION -->
+        <section id="contact" class="page-section">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;">
+                <div data-aos="fade-right">
+                    <h2 style="color: var(--primary); font-size: 2.2rem; margin-bottom: 1.5rem;">Get In Touch</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 2rem;">
+                        Submit feedback regarding SilentSpeak or send queries about collaboration and research
+                        deployment.
+                    </p>
+
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div>
+                            <strong>📍 Location</strong>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">Engineering Department, University
+                                Campus</p>
+                        </div>
+                        <div>
+                            <strong>✉️ Email Address</strong>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">Submit via Feedback Survey below</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel" data-aos="fade-left">
+                    <h3 style="margin-bottom: 1.5rem;">User Feedback Survey</h3>
+
+                    <form id="feedback-form-element">
+                        <div style="margin-bottom: 1.2rem;">
+                            <label for="feedback-email" class="glass-label">Your Email (Optional)</label>
+                            <input type="email" id="feedback-email" class="glass-input"
+                                placeholder="Enter your email address...">
+                        </div>
+                        <div style="margin-bottom: 1.2rem;">
+                            <label for="feedback-rating" class="glass-label">Satisfaction Rating</label>
+                            <select id="feedback-rating" class="glass-input"
+                                style="background: var(--bg-dark); color: var(--text-color);">
+                                <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                                <option value="4">⭐⭐⭐⭐ Great</option>
+                                <option value="3">⭐⭐⭐ Good</option>
+                                <option value="2">⭐⭐ Fair</option>
+                                <option value="1">⭐ Poor</option>
+                            </select>
+                        </div>
+                        <div style="margin-bottom: 2rem;">
+                            <label for="feedback-message" class="glass-label">Message / Review</label>
+                            <textarea id="feedback-message" rows="4" class="glass-input" required
+                                placeholder="Share your experience..."></textarea>
+                        </div>
+
+                        <button type="submit" class="auth-nav-btn"
+                            style="width: 100%; justify-content: center; padding: 0.8rem; font-size: 1rem;">Submit
+                            Review</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. ADMIN PANEL SECTION -->
+        <section id="admin" class="page-section">
+            <h2 style="color: var(--primary); font-size: 2.2rem; margin-bottom: 2rem;">Admin Control Center</h2>
+
+            <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem;">
+
+                <!-- Gestures Management -->
+                <div class="glass-panel">
+                    <h3 style="margin-bottom: 1.2rem;">Manage Gestures Library</h3>
+                    <div class="glass-table-container">
+                        <table class="glass-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Meaning</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-gestures-body">
+                                <!-- Dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Add gesture form -->
+                    <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Add New Gesture</h4>
+                    <form id="admin-add-gesture-form">
+                        <div style="margin-bottom: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div>
+                                <label for="gesture-name-input" class="glass-label">Gesture Name</label>
+                                <input type="text" id="gesture-name-input" class="glass-input" required
+                                    placeholder="e.g. Swag">
+                            </div>
+                            <div>
+                                <label for="gesture-meaning-input" class="glass-label">Meaning / Text</label>
+                                <input type="text" id="gesture-meaning-input" class="glass-input" required
+                                    placeholder="e.g. Swagger">
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1.5rem;">
+                            <label for="gesture-desc-input" class="glass-label">Description</label>
+                            <input type="text" id="gesture-desc-input" class="glass-input" required
+                                placeholder="Finger pose details...">
+                        </div>
+                        <button type="submit" class="glass-btn glass-btn-primary" style="width: 100%;">Create
+                            Gesture</button>
+                    </form>
+                </div>
+
+                <!-- Feedbacks submissions -->
+                <div class="glass-panel">
+                    <h3 style="margin-bottom: 1.2rem;">User Feedback Submissions</h3>
+                    <div style="max-height: 500px; overflow-y: auto; padding-right: 0.5rem;">
+                        <ul id="admin-feedback-list" style="padding-left: 0;">
+                            <!-- Dynamic list -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 SilentSpeak – Hand Gesture to Voice Conversion. All Rights Reserved.</p>
+    </footer>
+
+    <!-- CDN JS Library dependencies -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+    <!-- MediaPipe CDN scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+    <!-- App Scripts -->
+    <script src="js/api.js?v=8"></script>
+    <script src="js/three-scene.js?v=8"></script>
+    <script src="js/tts.js?v=8"></script>
+    <script src="js/gesture-ai.js?v=8"></script>
+    <script src="js/ui.js?v=8"></script>
+    <script src="js/main.js?v=8"></script>
+
+    <script>
+        // Init AOS animations safely
+        if (typeof AOS !== 'undefined') {
+            AOS.init({
+                duration: 800,
+                once: true
+            });
+        }
+    </script>
+</body>
+
+</html>
